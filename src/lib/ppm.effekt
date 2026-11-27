@@ -50,7 +50,7 @@ def emit(image: Image): Unit / emit[Char] = image match {
   }
 }
 
-def writeToFile(image: Image, path: String): Unit / Exception[IOError] = {
+def writeToFile(image: Image, path: String): Unit / throw[IOError] = {
   writeFileUTF8(path) { image.emit() }
 }
 
