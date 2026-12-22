@@ -83,19 +83,16 @@ def random(min: Double, max: Double): Vec3 / random = {
 }
 
 def random_unit_vector(): Vec3 / random = {
-  var ret = zero()
-  loop { {l} =>
+  returning::loop {
     val p = random(-1.0, 1.0)
     val lensq = p.length_squared()
     // The book uses 1e-160 here for epsilon instead
     // The right is a hack, because LLVM can't do Double Lte, but only Lt
     val epsilon = 0.00000001
     if (epsilon < lensq && lensq < 1.0 + epsilon) {
-      ret = p / sqrt(lensq)
-      l.break()
+      do throw(p / sqrt(lensq))
     }
   }
-  ret
 }
 
 def random_on_hemisphere(normal: Vec3): Vec3 / random = {
